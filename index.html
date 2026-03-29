@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payal | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#2a1b3d;
+  color:white;
+  overflow-x:hidden;
+}
+.about{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;   /* vertical center */
+  align-items:center;       /* horizontal center */
+  text-align:center;
+}
+.badge{
+  display:inline-block;
+  background: linear-gradient(45deg, #00ffff, #00eeff);
+  color:black;
+  font-size:12px;
+  font-weight:600;
+  padding:5px 12px;
+  border-radius:20px;
+  margin-bottom:10px;
+}
+.contact {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #00f5d4;
+    letter-spacing: 2px;
+}
+
+.contact-card {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    width: 380px;
+    margin: auto;
+    transition: 0.4s ease;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Hover Effect */
+.contact-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px #00f5d4;
+}
+
+.contact-card p {
+    margin: 20px 0;
+    font-size: 18px;
+}
+
+.contact-card a {
+    color: #00f5d4;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.contact-card a:hover {
+    color: white;
+}
+
+/* GRID BACKGROUND - GREY */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size:40px 40px;
+  z-index:-1;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  width:100%;
+  padding:15px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(40,40,40,0.8);
+  backdrop-filter:blur(10px);
+}
+
+nav h2{
+  color:#00adb5;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:25px;
+}
+
+nav a{
+  text-decoration:none;
+  color:white;
+  font-size:14px;
+}
+
+nav a:hover{
+  color:#00adb5;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:0 10%;
+}
+
+.hero h1{
+  font-size:48px;
+}
+
+.highlight{
+  color:#00adb5;
+}
+
+.typing{
+  margin-top:15px;
+  font-size:20px;
+  color:#cccccc;
+  height:25px;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:25px;
+  padding:10px 22px;
+  border-radius:25px;
+  border:1px solid #00adb5;
+  background:transparent;
+  color:#00adb5;
+  cursor:pointer;
+  transition:0.3s;
+  text-decoration:none;
+}
+
+.btn:hover{
+  background:#00adb5;
+  color:black;
+  box-shadow:0 0 15px #00adb5;
+}
+
+/* SECTIONS */
+section{
+  padding:100px 10%;
+}
+
+h2{
+  color:#00adb5;
+  margin-bottom:20px;
+}
+
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 15px #00adb5;
+}
+/* FLASHCARDS */
+
+.flashcard-container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+  margin-top:40px;
+}
+
+.flashcard{
+  width:200px;
+  height:150px;
+  perspective:1000px;
+}
+
+.card-inner{
+  width:100%;
+  height:100%;
+  position:relative;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flashcard:hover .card-inner{
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  border-radius:15px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:15px;
+  font-weight:500;
+}
+
+/* Front */
+.card-front{
+  background: linear-gradient(135deg, #5f2c82, #49a09d);
+  color:white;
+}
+
+/* Back */
+.card-back{
+  background: #2a1b3d;
+  color:#ddd;
+  transform: rotateY(180deg);
+  font-size:14px;
+}
+
+.skills span{
+  display:inline-block;
+  margin:10px;
+  padding:8px 18px;
+  border-radius:20px;
+  background:#00adb5;
+  color:black;
+  font-size:14px;
+}
+
+.contact a{
+  color:#00adb5;
+  text-decoration:none;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>&lt;PK /&gt;</h2>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Hi, I'm <span class="highlight">Payal</span></h1>
+  <div class="typing" id="typing"></div>
+  <a href="#contact" class="btn"> contact </a>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <h2>About Me</h2>
+  <p>
+    As a Electronics and Instrumentation student at banasthali vidyapeeth, I am highly interested in core technologies and real-world problem solving. I actively explore innovative ideas and enjoy building solutions that address practical challenges.
+
+  </p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Hackathons & Achievements </h2>
+  <div class="card-grid">
+    <div class="card">
+    <span class="badge"> top 10 in SIH internal 2025</span>   
+  <h3>AI-Based Drone Surveillance System</h3>
+  <p>
+    Developed an AI-powered drone surveillance system designed for real-time monitoring and security applications. 
+    The system focuses on intelligent detection, real-world problem solving, and improving safety through smart automation.
+  </p>
+</div>
+    <div class="card">
+      <h3>Campus jiji </h3>
+
+      <p>Smart campus assistance system to help students for make their college like easier.
+    </p>
+    </div>
+    <div class="card">
+        <span class="badge"> HACKCELESTIA </span>
+      <h3>microplastic detection water treatment system </h3>
+      <p>Designed a sensor-integrated water monitoring system to detect microplastic contamination in water. 
+    The project focuses on enhancing environmental monitoring through intelligent detection methods using image processing.
+    contributing toward sustainable water management and public health protection.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="flashcard-container">
+
+    <div class="flashcard">
+      <div class="card-inner">
+        <div class="card-front">C Programming</div>
+        <div class="card-back">
+          Strong understanding of logic building and core programming concepts.
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard">
+      <div class="card-inner">
+        <div class="card-front">HTML</div>
+        <div class="card-back">
+          Experienced in structuring responsive and semantic web layouts.
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard">
+      <div class="card-inner">
+        <div class="card-front">CSS</div>
+        <div class="card-back">
+          Skilled in designing modern UI with animations and layouts.
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard">
+      <div class="card-inner">
+        <div class="card-front">JavaScript</div>
+        <div class="card-back">
+          Creating interactive and dynamic web experiences.
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard">
+      <div class="card-inner">
+        <div class="card-front">Arduino</div>
+        <div class="card-back">
+          Hands-on experience with sensors and embedded systems projects.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="contact-card">
+        <p>📧 payalk25064@gmail.com</p>
+        <p>
+            🔗 
+            <a href="https://www.linkedin.com/in/payal-kuntal-617bab3b0" target="_blank">
+                LinkedIn
+            </a>
+        </p>
+        <p>
+            💻 
+            <a href="https://github.com/payal-105200" target="_blank">
+                GitHub
+            </a>
+        </p>
+    </div>
+</section>
+[18:51, 02/03/2026] payal kuntal: 
+
+<script>
+const words = [
+"Electronics & Instrumentation Student",
+"Passionate Tech Learner & explorer",
+];
+
+let i=0;
+let j=0;
+let current="";
+let deleting=false;
+
+function type(){
+  current = words[i];
+  if(!deleting){
+    document.getElementById("typing").textContent = current.substring(0,j++);
+    if(j>current.length){
+      deleting=true;
+      setTimeout(type,1000);
+      return;
+    }
+  }else{
+    document.getElementById("typing").textContent = current.substring(0,j--);
+    if(j==0){
+      deleting=false;
+      i=(i+1)%words.length;
+    }
+  }
+  setTimeout(type,80);
+}
+type();
+</script>
+
+</body>
+</html>
